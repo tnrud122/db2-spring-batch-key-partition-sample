@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.batch.mapper.TargetDataMapper">
+
+  <delete id="deleteByWhKey" parameterType="string">
+    DELETE FROM TARGET_DATA WHERE WH_KEY = #{whKey}
+  </delete>
+
+  <update id="upsert" parameterType="com.example.batch.domain.TargetRow">
+    MERGE INTO TARGET_DATA AS T
+    USING (SELECT
+             #{whKey} AS WH_KEY,
+             #{pk1} AS PK1,
+             #{pk2} AS PK2,
+             #{payload} AS PAYLOAD,
+             #{loadedAt} AS LOADED_AT
+           FROM SYSIBM.SYSDUMMY1) AS S
+    ON (T.WH_KEY = S.WH_KEY AND T.PK1 = S.PK1 AND T.PK2 = S.PK2)
+    WHEN MATCHED THEN UPDATE SET
+      T.PAYLOAD = S.PAYLOAD,
+      T.LOADED_AT = S.LOADED_AT
+    WHEN NOT MATCHED THEN
+      INSERT (WH_KEY, PK1, PK2, PAYLOAD, LOADED_AT)
+      VALUES (S.WH_KEY, S.PK1, S.PK2, S.PAYLOAD, S.LOADED_AT)
+  </update>
+
+</mapper>

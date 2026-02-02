@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: db2-spring-batch-key-partition-sample
+  batch:
+    job:
+      enabled: false
+    jdbc:
+      initialize-schema: never
+
+app:
+  chunk:
+    size: 1000
+  thread:
+    concurrency: 8
+
+datasource:
+  url: "jdbc:db2://localhost:50000/SAMPLE"
+  username: "db2inst1"
+  password: "password"
+  driver-class-name: "com.ibm.db2.jcc.DB2Driver"
+
+mybatis:
+  configuration:
+    map-underscore-to-camel-case: true
+  mapper-locations: classpath*:mybatis/*.xml
+  type-aliases-package: com.example.batch.domain

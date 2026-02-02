@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.batch.mapper.BaseDataMapper">
+  <select id="selectByWhKeyPaged" parameterType="map" resultType="com.example.batch.domain.BaseRow">
+    SELECT
+      WH_KEY     AS whKey,
+      PK1        AS pk1,
+      PK2        AS pk2,
+      PAYLOAD    AS payload,
+      CREATED_AT AS createdAt
+    FROM BASE_DATA
+    WHERE WH_KEY = #{whKey}
+    ORDER BY WH_KEY, PK1, PK2
+    OFFSET #{_skiprows} ROWS
+    FETCH NEXT #{_pagesize} ROWS ONLY
+  </select>
+</mapper>
